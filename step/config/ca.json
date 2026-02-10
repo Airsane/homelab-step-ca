@@ -1,0 +1,51 @@
+{
+	"root": "/home/step/certs/root_ca.crt",
+	"federatedRoots": null,
+	"crt": "/home/step/certs/intermediate_ca.crt",
+	"key": "/home/step/secrets/intermediate_ca_key",
+	"address": ":9000",
+	"insecureAddress": "",
+	"dnsNames": [
+		"localhost",
+		"step-ca"
+	],
+	"logger": {
+		"format": "text"
+	},
+	"db": {
+		"type": "badgerv2",
+		"dataSource": "/home/step/db",
+		"badgerFileLoadingMode": ""
+	},
+	"authority": {
+		"provisioners": [
+			{
+				"type": "JWK",
+				"name": "homelab",
+                "claims": {
+                    "maxTLSCertDuration": "8760h",
+                    "defaultTLSCertDuration": "8760h"
+                  },
+				"key": {
+					"use": "sig",
+					"kty": "EC",
+					"kid": "C2fLa_FpLnsjq1ScAa2DS09pg0Kkusifuq2dO4R2S74",
+					"crv": "P-256",
+					"alg": "ES256",
+					"x": "POTOykUhBVGY7UzWvkIQydOmUDh57mQBRLyz_zl-KiM",
+					"y": "-9hFT_rXP-dR5lyz6wb1E1OSMa-LM3ehfjQgct3_GLg"
+				},
+				"encryptedKey": "eyJhbGciOiJQQkVTMi1IUzI1NitBMTI4S1ciLCJjdHkiOiJqd2sranNvbiIsImVuYyI6IkEyNTZHQ00iLCJwMmMiOjYwMDAwMCwicDJzIjoianFQOVpDTGY3dzFldXU4WXhEV1VEdyJ9.9zB768Xu_Mvq2C4oA5GMc2LCbWR7VyrRrRwMaeoaYVV9_AyrtwWUmw.IY1nxO9rB6EyJbn7.5cAhtBbbTrEuIEddFy7L73z8bv2ukmH4B0YazHvtCYTR4JxdEiGDw7dULOF9BbC5U4jDkPFvVJm5aWXbf3DhaCILnBT1vghBK26ZezmTTiK-_fmPu9GtP8eaRhgiO8g7iGclBXthq8-0ovq_27_kSq1x5VRend9u63vBG_oUMnyt0gq1R67NzrwY_DBNzL-nqATcHKaIujFcTL6Fe4L0T2p-WlFJdceYbjXRgGe5NotAOXGVApRIaW89-Ppy9lwHyYEkCAllvEYUPLtsEileVV0XQtPolc7xygaxiMR7Pr52NMHgrWoh2i9zHJfPm-meUXsbZ8Z-m172tgGKp4U.VSCyLFPbCI_IOWlmQIfCgA"
+			}
+		]
+	},
+	"tls": {
+		"cipherSuites": [
+			"TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+			"TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+		],
+		"minVersion": 1.2,
+		"maxVersion": 1.3,
+		"renegotiation": false
+	}
+}

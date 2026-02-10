@@ -1,0 +1,6 @@
+{
+	"ca-url": "https://localhost:9000",
+	"ca-config": "/home/step/config/ca.json",
+	"fingerprint": "abd6c4c67e38fe2104c2624ea614c7ee082d52e0ee39c961fc1eb7c624ad2245",
+	"root": "/home/step/certs/root_ca.crt"
+}

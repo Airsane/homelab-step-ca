@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  step-ca:
+    image: smallstep/step-ca
+    container_name: step-ca
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    environment:
+      DOCKER_STEPCA_INIT_NAME: Homelab CA
+      DOCKER_STEPCA_INIT_DNS_NAMES: localhost,step-ca
+      DOCKER_STEPCA_INIT_PASSWORD: randompassword
+      DOCKER_STEPCA_INIT_PROVISIONER_NAME: homelab
+      DOCKER_STEPCA_INIT_REMOTE_MANAGEMENT: "false" 
+    volumes:
+      - ./step:/home/step

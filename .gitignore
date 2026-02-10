@@ -1,0 +1,20 @@
+*.crt
+*.key
+
+# Výstupní certifikáty pro služby
+certs/
+
+# Data CA – privátní klíče, DB, hesla
+step/secrets/
+step/db/
+
+# Lokální certy/klíče v repu CA
+step/certs/*.crt
+step/certs/*.key
+
+# Dočasné / systémové soubory
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
